@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Balkirat Kaur | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #07050f;
+      --card: rgba(255,255,255,0.04);
+      --card-border: rgba(255,255,255,0.09);
+      --text: #f0eeff;
+      --muted: rgba(200,190,255,0.55);
+      --g1: #7c3aed;
+      --g2: #2563eb;
+      --g3: #a855f7;
+      --gradient: linear-gradient(135deg, #7c3aed, #2563eb);
+      --gradient2: linear-gradient(135deg, #a855f7, #6366f1, #2563eb);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* BACKGROUND ORBS */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.18;
+    }
+    .orb1 { width: 600px; height: 600px; background: #7c3aed; top: -200px; right: -200px; }
+    .orb2 { width: 500px; height: 500px; background: #2563eb; bottom: 10%; left: -150px; }
+    .orb3 { width: 300px; height: 300px; background: #a855f7; top: 50%; left: 40%; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 5rem;
+      background: rgba(7,5,15,0.7);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--card-border);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      background: var(--gradient2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      font-weight: 400;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 8rem 5rem 5rem;
+      max-width: 1200px; margin: 0 auto;
+      position: relative; z-index: 1;
+    }
+    .hero-left { flex: 1; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(124,58,237,0.15);
+      border: 1px solid rgba(124,58,237,0.35);
+      border-radius: 100px;
+      padding: 0.35rem 1rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #a78bfa;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.2s forwards;
+    }
+    .hero-badge::before { content: '●'; font-size: 0.5rem; color: #7c3aed; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 7vw, 6rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.35s forwards;
+    }
+    .hero-title .grad-text {
+      background: var(--gradient2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-style: italic;
+    }
+    .hero-subtitle {
+      font-size: 1rem;
+      color: var(--muted);
+      margin: 1.5rem 0 2.5rem;
+      line-height: 1.75;
+      max-width: 50ch;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.5s forwards;
+    }
+    .hero-subtitle strong { color: #c4b5fd; font-weight: 500; }
+    .hero-actions {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.65s forwards;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.75rem 1.8rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.25s;
+      cursor: pointer; border: none;
+    }
+    .btn-primary {
+      background: var(--gradient);
+      color: #fff;
+      box-shadow: 0 4px 24px rgba(124,58,237,0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(124,58,237,0.5); }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--card-border);
+      color: var(--muted);
+    }
+    .btn-outline:hover { border-color: rgba(124,58,237,0.5); color: var(--text); }
+
+    .hero-info {
+      display: flex; gap: 2.5rem; margin-top: 3rem; flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.8s forwards;
+    }
+    .hero-info-item { }
+    .hero-info-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 0.2rem; }
+    .hero-info-val { font-size: 0.9rem; color: var(--text); font-weight: 400; }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+
+    /* DIVIDER LINE */
+    .divider-line {
+      width: 100%; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(124,58,237,0.4), transparent);
+      margin: 0;
+    }
+
+    /* SECTIONS */
+    .section { padding: 6rem 5rem; max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+    .section-tag {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #a78bfa;
+      margin-bottom: 1rem;
+    }
+    .section-tag::before { content: ''; display: block; width: 20px; height: 1px; background: #7c3aed; }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      margin-bottom: 3rem;
+      line-height: 1.15;
+    }
+    .section-title .grad-text {
+      background: var(--gradient2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* GLASS CARD */
+    .glass {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    }
+    .glass:hover {
+      border-color: rgba(124,58,237,0.35);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(124,58,237,0.12);
+    }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .about-card { padding: 2.5rem; }
+    .about-card p { color: var(--muted); line-height: 1.85; margin-bottom: 1rem; font-size: 0.95rem; }
+    .about-card p:last-child { margin: 0; }
+    .about-card p strong { color: #c4b5fd; font-weight: 500; }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .stat-item {
+      background: rgba(124,58,237,0.08);
+      border: 1px solid rgba(124,58,237,0.18);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      background: var(--gradient2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: block;
+    }
+    .stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; letter-spacing: 0.04em; }
+
+    /* SKILLS */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.2rem; }
+    .skill-card { padding: 1.6rem; border-radius: 14px; position: relative; overflow: hidden; }
+    .skill-card::before {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      width: 100%; height: 2px;
+      background: var(--gradient2);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .skill-card:hover::before { transform: scaleX(1); }
+    .skill-icon { font-size: 1.8rem; margin-bottom: 0.8rem; display: block; }
+    .skill-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.4rem; color: var(--text); }
+    .skill-tags-small { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.6rem; }
+    .stag {
+      font-size: 0.72rem;
+      background: rgba(124,58,237,0.15);
+      border: 1px solid rgba(124,58,237,0.25);
+      border-radius: 4px;
+      padding: 0.15rem 0.55rem;
+      color: #c4b5fd;
+    }
+
+    /* PROJECTS */
+    .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .project-card { border-radius: 16px; overflow: hidden; }
+    .project-banner {
+      height: 180px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.5rem;
+      position: relative;
+    }
+    .project-banner-1 { background: linear-gradient(135deg, rgba(124,58,237,0.3), rgba(37,99,235,0.3)); }
+    .project-banner-2 { background: linear-gradient(135deg, rgba(168,85,247,0.3), rgba(99,102,241,0.3)); }
+    .project-banner::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(7,5,15,0.8), transparent);
+    }
+    .project-body { padding: 1.8rem; }
+    .project-type {
+      font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+      background: var(--gradient2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    .project-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      margin-bottom: 0.6rem;
+    }
+    .project-desc { font-size: 0.86rem; color: var(--muted); line-height: 1.65; margin-bottom: 1.2rem; }
+    .project-tech { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+    .tech-pill {
+      font-size: 0.72rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 100px;
+      background: rgba(124,58,237,0.12);
+      border: 1px solid rgba(124,58,237,0.25);
+      color: #c4b5fd;
+    }
+    .project-links { display: flex; gap: 1rem; }
+    .plink {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+    .plink:hover { color: #a78bfa; }
+
+    /* EXPERIENCE */
+    .exp-card { padding: 2rem 2.5rem; border-radius: 16px; margin-bottom: 1.2rem; }
+    .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 0.5rem; }
+    .exp-role {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+    }
+    .exp-badge {
+      font-size: 0.72rem;
+      padding: 0.25rem 0.8rem;
+      border-radius: 100px;
+      background: rgba(124,58,237,0.15);
+      border: 1px solid rgba(124,58,237,0.3);
+      color: #a78bfa;
+    }
+    .exp-company { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
+    .exp-points { list-style: none; }
+    .exp-points li {
+      font-size: 0.88rem;
+      color: var(--muted);
+      padding: 0.35rem 0 0.35rem 1.4rem;
+      position: relative;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .exp-points li:last-child { border: none; }
+    .exp-points li::before {
+      content: '▸';
+      position: absolute; left: 0;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* EDUCATION */
+    .edu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    .edu-card { padding: 2rem; border-radius: 14px; }
+    .edu-year {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+    .edu-degree { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.4rem; }
+    .edu-school { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.8rem; line-height: 1.5; }
+    .edu-grade {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      background: rgba(124,58,237,0.12);
+      border: 1px solid rgba(124,58,237,0.25);
+      color: #c4b5fd;
+    }
+
+    /* CONTACT */
+    .contact-wrap {
+      text-align: center;
+      padding: 5rem 2rem;
+      position: relative;
+    }
+    .contact-glow {
+      position: absolute;
+      width: 500px; height: 300px;
+      background: radial-gradient(ellipse, rgba(124,58,237,0.2), transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .contact-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      margin-bottom: 1rem;
+      line-height: 1.1;
+    }
+    .contact-sub { color: var(--muted); font-size: 1rem; margin-bottom: 2.5rem; max-width: 40ch; margin-left: auto; margin-right: auto; }
+    .contact-email-btn {
+      display: inline-flex; align-items: center; gap: 0.8rem;
+      padding: 1rem 2.5rem;
+      border-radius: 100px;
+      background: var(--gradient);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      box-shadow: 0 6px 32px rgba(124,58,237,0.4);
+      transition: all 0.25s;
+      margin-bottom: 2.5rem;
+    }
+    .contact-email-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 40px rgba(124,58,237,0.55); }
+    .contact-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+    .clink {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.6rem 1.4rem;
+      border-radius: 8px;
+      border: 1px solid var(--card-border);
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      transition: all 0.2s;
+    }
+    .clink:hover { border-color: rgba(124,58,237,0.5); color: #c4b5fd; }
+
+    /* FOOTER */
+    footer {
+      padding: 2rem 5rem;
+      border-top: 1px solid var(--card-border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+      position: relative; z-index: 1;
+    }
+    footer p { font-size: 0.78rem; color: var(--muted); }
+    .footer-grad {
+      background: var(--gradient2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 500;
+    }
+
+    /* SCROLL REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .section { padding: 4rem 1.5rem; }
+      .hero { padding: 7rem 1.5rem 4rem; }
+      .about-grid, .projects-grid, .edu-grid { grid-template-columns: 1fr; }
+      footer { padding: 1.5rem; flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BG ORBS -->
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">Balkirat Kaur</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-badge">Available for opportunities</div>
+      <h1 class="hero-title">
+        Hi, I'm<br>
+        <span class="grad-text">Balkirat Kaur</span>
+      </h1>
+      <p class="hero-subtitle">
+        Aspiring software professional with hands-on experience in <strong>Java, Spring Boot, React,</strong> and <strong>MySQL</strong> — passionate about building clean, functional web experiences.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">View My Work ↓</a>
+        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+      </div>
+      <div class="hero-info">
+        <div class="hero-info-item">
+          <div class="hero-info-label">Current</div>
+          <div class="hero-info-val">BCA Student · 2023–2026</div>
+        </div>
+        <div class="hero-info-item">
+          <div class="hero-info-label">College</div>
+          <div class="hero-info-val">BBK DAV College for Women</div>
+        </div>
+        <div class="hero-info-item">
+          <div class="hero-info-label">Experience</div>
+          <div class="hero-info-val">Frontend Intern · 3 months</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider-line"></div>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="section-tag">About Me</div>
+    <h2 class="section-title">Who I <span class="grad-text">Am</span></h2>
+    <div class="about-grid">
+      <div class="glass about-card reveal">
+        <p>Hi! I'm <strong>Balkirat Kaur</strong>, a second-year BCA student at BBK DAV College for Women. I love building things for the web — starting from basic HTML and CSS, I've grown into full-stack development with Java and Spring Boot on the backend, and React on the frontend.</p>
+        <p>I completed a <strong>3-month Frontend Developer internship</strong> at The OutSource Pro, where I built real responsive UIs for actual clients — which gave me solid hands-on experience.</p>
+        <p>My goal is to keep learning, build meaningful projects, and land an entry-level role where I can contribute to a real team and grow every day.</p>
+      </div>
+      <div class="stat-grid reveal reveal-delay-1">
+        <div class="stat-item">
+          <span class="stat-num">2+</span>
+          <div class="stat-label">Projects Built</div>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">3</span>
+          <div class="stat-label">Months Internship</div>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">82%</span>
+          <div class="stat-label">12th Score</div>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">5+</span>
+          <div class="stat-label">Technologies</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider-line"></div>
+
+  <!-- SKILLS -->
+  <section class="section" id="skills">
+    <div class="section-tag">Skills & Tools</div>
+    <h2 class="section-title">What I Work <span class="grad-text">With</span></h2>
+    <div class="skills-grid">
+      <div class="glass skill-card reveal">
+        <span class="skill-icon">☕</span>
+        <div class="skill-name">Languages</div>
+        <div class="skill-tags-small">
+          <span class="stag">Java</span>
+          <span class="stag">HTML</span>
+          <span class="stag">CSS</span>
+        </div>
+      </div>
+      <div class="glass skill-card reveal reveal-delay-1">
+        <span class="skill-icon">⚛️</span>
+        <div class="skill-name">Frontend</div>
+        <div class="skill-tags-small">
+          <span class="stag">React</span>
+          <span class="stag">Tailwind CSS</span>
+          <span class="stag">JavaScript</span>
+        </div>
+      </div>
+      <div class="glass skill-card reveal reveal-delay-2">
+        <span class="skill-icon">🌱</span>
+        <div class="skill-name">Backend</div>
+        <div class="skill-tags-small">
+          <span class="stag">Spring Boot</span>
+          <span class="stag">Advanced Java</span>
+          <span class="stag">JSP</span>
+        </div>
+      </div>
+      <div class="glass skill-card reveal reveal-delay-3">
+        <span class="skill-icon">🗄️</span>
+        <div class="skill-name">Database</div>
+        <div class="skill-tags-small">
+          <span class="stag">MySQL</span>
+        </div>
+      </div>
+      <div class="glass skill-card reveal">
+        <span class="skill-icon">🛠️</span>
+        <div class="skill-name">Dev Tools</div>
+        <div class="skill-tags-small">
+          <span class="stag">Git</span>
+          <span class="stag">GitHub</span>
+          <span class="stag">VS Code</span>
+        </div>
+      </div>
+      <div class="glass skill-card reveal reveal-delay-1">
+        <span class="skill-icon">📜</span>
+        <div class="skill-name">Certifications</div>
+        <div class="skill-tags-small">
+          <span class="stag">Java Full Stack</span>
+          <span class="stag">DSA Basics</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider-line"></div>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <div class="section-tag">Projects</div>
+    <h2 class="section-title">Things I've <span class="grad-text">Built</span></h2>
+    <div class="projects-grid">
+      <div class="glass project-card reveal">
+        <div class="project-banner project-banner-1">🛒</div>
+        <div class="project-body">
+          <span class="project-type">React · Frontend</span>
+          <div class="project-name">GROCIFY — E-commerce Website</div>
+          <div class="project-desc">A fully responsive e-commerce web app for groceries. Features product listings, a shopping cart, and a clean, intuitive UI built with modern frontend tools.</div>
+          <div class="project-tech">
+            <span class="tech-pill">React</span>
+            <span class="tech-pill">Tailwind CSS</span>
+            <span class="tech-pill">JavaScript</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="plink">↗ Live Demo</a>
+            <a href="#" class="plink">⌥ GitHub</a>
+          </div>
+        </div>
+      </div>
+      <div class="glass project-card reveal reveal-delay-1">
+        <div class="project-banner project-banner-2">🎓</div>
+        <div class="project-body">
+          <span class="project-type">Java · Full Stack</span>
+          <div class="project-name">Student Management System</div>
+          <div class="project-desc">A backend-driven web application to manage student records with full CRUD operations. Built using Java, Advanced Java, JSPs, and a MySQL relational database.</div>
+          <div class="project-tech">
+            <span class="tech-pill">Java</span>
+            <span class="tech-pill">Advanced Java</span>
+            <span class="tech-pill">JSP</span>
+            <span class="tech-pill">MySQL</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="plink">↗ Live Demo</a>
+            <a href="#" class="plink">⌥ GitHub</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider-line"></div>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience">
+    <div class="section-tag">Experience</div>
+    <h2 class="section-title">Where I've <span class="grad-text">Worked</span></h2>
+    <div class="exp-card glass reveal">
+      <div class="exp-header">
+        <div class="exp-role">Frontend Developer Intern</div>
+        <span class="exp-badge">3 months</span>
+      </div>
+      <div class="exp-company">The OutSource Pro</div>
+      <ul class="exp-points">
+        <li>Developed responsive user interfaces using HTML, CSS, and basic JavaScript</li>
+        <li>Implemented UI components following frontend development best practices</li>
+        <li>Collaborated with the team to deliver clean, functional web pages on time</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="divider-line"></div>
+
+  <!-- EDUCATION -->
+  <section class="section" id="education">
+    <div class="section-tag">Education</div>
+    <h2 class="section-title">My <span class="grad-text">Academic</span> Journey</h2>
+    <div class="edu-grid">
+      <div class="glass edu-card reveal">
+        <span class="edu-year">2023 – 2026</span>
+        <div class="edu-degree">Bachelor of Computer Applications</div>
+        <div class="edu-school">BBK DAV College for Women</div>
+        <span class="edu-grade">BCA · 60%</span>
+      </div>
+      <div class="glass edu-card reveal reveal-delay-1">
+        <span class="edu-year">2021 – 2022</span>
+        <div class="edu-degree">12th — Non-Medical</div>
+        <div class="edu-school">Sri Guru Harkrishan Sen Sec Public School</div>
+        <span class="edu-grade">82%</span>
+      </div>
+      <div class="glass edu-card reveal reveal-delay-2">
+        <span class="edu-year">2019 – 2020</span>
+        <div class="edu-degree">10th</div>
+        <div class="edu-school">Sri Guru Harkrishan Public School</div>
+        <span class="edu-grade">A Grade</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider-line"></div>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="contact-wrap reveal">
+      <div class="contact-glow"></div>
+      <div class="section-tag" style="justify-content:center;">Get In Touch</div>
+      <h2 class="contact-title">Let's <span class="grad-text">Connect</span></h2>
+      <p class="contact-sub">Open to internships, entry-level roles, and collaborations. My inbox is always open!</p>
+      <a href="mailto:balkiratkhurma29@gmail.com" class="contact-email-btn">
+        ✉ balkiratkhurma29@gmail.com
+      </a>
+      <br/>
+      <div class="contact-links">
+        <a href="https://linkedin.com/in/balkirat-kaur729" target="_blank" class="clink">in LinkedIn</a>
+        <a href="tel:+916283413132" class="clink">📞 +91 62834 13132</a>
+        <a href="#" class="clink">⌥ GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 <span class="footer-grad">Balkirat Kaur</span></p>
+    <p>BCA · BBK DAV College for Women · Aspiring Developer</p>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('visible');
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
